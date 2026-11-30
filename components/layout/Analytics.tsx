@@ -19,7 +19,7 @@ const { gtmId, ga4Id, googleAdsId, metaPixelId } = tracking;
 const enabled = process.env.NODE_ENV === "production" && Boolean(gtmId || ga4Id || googleAdsId || metaPixelId);
 /** Tags send data only on this host (or after ?tags=1 on a preview — see the inline script below). */
 const LIVE_HOST = "www.fitnessgrizzly.com";
-const clubs: Record<string, string> = { "4": "princeton", "6": "berlin", "7": "wautoma", "8": "rosendale", "9": "omro" };
+const clubs: Record<string, string> = { "4": "princeton", "6": "berlin", "7": "wautoma", "8": "rosendale", "9": "omro", "13": "new-london" };
 
 export function track(event: string, params: Record<string, unknown> = {}) {
   const w = window as W;

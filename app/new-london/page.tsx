@@ -35,7 +35,7 @@ const mono = localFont({ src: "../fonts/JetBrainsMono-500.woff2", weight: "500",
 export const metadata: Metadata = withShare({
   title: { absolute: "Grizzly Fitness New London, WI | Coming Soon — Founders Pricing" },
   description:
-    "A new 24/7 Grizzly Fitness gym is coming to 210 Wisconsin St. in New London, WI. Founders pricing from $15 bi-weekly or $365 for a year, limited to the first 100 founders. Your membership starts on opening day.",
+    "A new 24/7 Grizzly Fitness gym is coming to 210 Wisconsin St. in New London, WI. Founders pricing from $15 bi-weekly or $365 for a year, limited to the first 100 founders. Buy now; your membership starts on opening day.",
   alternates: { canonical: "/new-london" },
 });
 
@@ -81,7 +81,7 @@ const reviews = [
 ];
 
 const tierCopy: Record<string, { tier: string; tag: string; bar: string; bullets: string[] }> = {
-  year: { tier: "Tier 01", tag: "Best value", bar: "100%", bullets: ["Paid in full · 12 months", "That's $1 a day", "Your 12 months start on opening day", "24/7 key-fob access"] },
+  year: { tier: "Tier 01", tag: "Best value", bar: "100%", bullets: ["Paid in full · 12 months", "About $32 a month, sign-up included", "Your 12 months start on opening day", "24/7 key-fob access"] },
   six: { tier: "Tier 02", tag: "6-month", bar: "60%", bullets: ["Paid in full · 6 months", "One payment, done", "Your 6 months start on opening day", "24/7 key-fob access"] },
   biweekly: { tier: "Tier 03", tag: "Bi-weekly", bar: "35%", bullets: ["Every 2 weeks, first year", "Then $20 bi-weekly", "No bi-weekly payments until we open", "24/7 key-fob access"] },
 };
@@ -89,13 +89,13 @@ const tierCopy: Record<string, { tier: string; tag: string; bar: string; bullets
 export default function NewLondonPage() {
   const phone = site.phone.value;
   const f = newLondon.founders;
-  const claimOpen = f.phase === "open" && !!f.href;
+  const claimOpen = f.phase === "open";
   const closed = f.phase === "closed";
   const ticker = closed
     ? ["Coming soon", "New London", "24/7 key-fob access", "210 Wisconsin St"]
-    : [`/// The Founding ${f.cap}`, "$1 a day for a year", "/// Starts on opening day", "Around 100 strength machines", "/// Presale open to the founders list", "24/7 key-fob access", "/// 210 Wisconsin St"];
+    : [`/// The Founding ${f.cap}`, "Save up to $155", "/// Starts on opening day", "Around 100 strength machines", "/// Founders sale open now", "24/7 key-fob access", "/// 210 Wisconsin St"];
   const tierCta = claimOpen ? "Claim founders pricing" : "Claim a founders spot";
-  const tierHref = claimOpen ? f.href : to("#founders");
+  const tierHref = (o: { href?: string }) => (claimOpen && o.href ? o.href : to("#founders"));
 
   return (
     <PageShell crumbs={crumbs}>
@@ -122,7 +122,7 @@ export default function NewLondonPage() {
               <i aria-hidden className="nl-br brr" />
               <span className="nl-mono nl-mock"><i aria-hidden className="nl-dot" />Real photo · Before the remodel</span>
               <div className="nl-hcopy">
-                <p className="nl-mono nl-tag"><i aria-hidden className="nl-dot" />Location 06 · {closed ? "Coming soon" : `The Founding ${f.cap} · Presale open`}</p>
+                <p className="nl-mono nl-tag"><i aria-hidden className="nl-dot" />Location 06 · {closed ? "Coming soon" : claimOpen ? `The Founding ${f.cap} · Founders sale open` : `The Founding ${f.cap} · Presale open`}</p>
                 <h1 id="page-title" className="nl-orb nl-h1">
                   New<span>London</span>
                 </h1>
@@ -132,8 +132,19 @@ export default function NewLondonPage() {
                   {closed ? "Get on the list for opening-day news." : <>Only {f.cap} founders get our lowest rates. <strong>{f.startsNote}.</strong></>}
                 </p>
                 <div className="nl-cta">
-                  <a className="nl-btn" href={to("#founders")}>{closed ? "Get opening updates ▸" : "Claim a founders spot ▸"}</a>
-                  {!closed && <a className="nl-btn ghost" href={to("#pricing")}>See founders pricing</a>}
+                  {closed ? (
+                    <a className="nl-btn" href={to("#founders")}>Get opening updates ▸</a>
+                  ) : claimOpen ? (
+                    <>
+                      <a className="nl-btn" href={to("#pricing")}>Claim a founders spot ▸</a>
+                      <a className="nl-btn ghost" href={to("#founders")}>Not ready? Join the list</a>
+                    </>
+                  ) : (
+                    <>
+                      <a className="nl-btn" href={to("#founders")}>Claim a founders spot ▸</a>
+                      <a className="nl-btn ghost" href={to("#pricing")}>See founders pricing</a>
+                    </>
+                  )}
                 </div>
               </div>
               <div className="nl-readout nl-mono">
@@ -169,7 +180,7 @@ export default function NewLondonPage() {
                 <h2 id="pricing-title" className="nl-orb nl-h2">Founders<br />pricing</h2>
               </div>
               <p className="nl-mono">
-                {f.phase === "early" ? "Presale is open to the founders list. " : f.phase === "open" ? "Founders memberships are open. " : `Presale opens to the founders list ${f.presaleDate}. `}
+                {f.phase === "early" ? "Presale is open to the founders list. " : f.phase === "open" ? "Founders memberships are on sale now. " : `Presale opens to the founders list ${f.presaleDate}. `}
                 <FoundersCounter src={f.counterCsv} cap={f.cap} variant="inline" />. {f.startsNote}. Every plan + {f.signupFee} sign-up. {f.deadline}.
               </p>
             </div>
@@ -189,15 +200,45 @@ export default function NewLondonPage() {
                       {o.was && (<s><span className="sr-only">Regular price </span>{o.was}</s>)}
                     </p>
                     <div aria-hidden className="nl-bar"><i style={{ width: c.bar }} /></div>
+                    <p className="nl-save">{o.save}</p>
                     <ul>{c.bullets.map((b) => <li key={b}>{b}</li>)}</ul>
                     <p className="nl-mono nl-fee">+ {f.signupFee} sign-up fee</p>
-                    <a className={`nl-btn ${hot ? "" : "ghost"}`} href={tierHref} {...(claimOpen ? { target: "_blank", rel: "noopener noreferrer" } : {})}>
-                      {tierCta}
+                    <a className={`nl-btn ${hot ? "" : "ghost"}`} href={tierHref(o)}>
+                      {claimOpen ? `Lock in ${o.price} ▸` : tierCta}
                     </a>
                   </li>
                 );
               })}
             </ul>
+
+            {/* DO THE MATH — why waiting costs money (all-in = price + sign-up; regular bi-weekly $20 x 26 = $520/yr) */}
+            <div className="nl-math" aria-labelledby="math-title">
+              <div>
+                <p className="nl-mono">{"// Do the math"}</p>
+                <h3 id="math-title" className="nl-orb">Waiting costs<br />you money.</h3>
+                <p className="nl-sub">
+                  Same gym. Same 24/7 access. The only difference is whether you lock in now or pay regular price later. Once the {f.cap} founder
+                  spots are gone, this price is gone for good.
+                </p>
+              </div>
+              <table className="nl-mathtable">
+                <caption className="sr-only">Founders price compared with regular price, sign-up fee included</caption>
+                <thead>
+                  <tr><th scope="col">Your first year</th><th scope="col">Regular</th><th scope="col">Founder</th><th scope="col">You keep</th></tr>
+                </thead>
+                <tbody>
+                  <tr><th scope="row">Bi-weekly</th><td>$540</td><td>$410</td><td className="k">$130</td></tr>
+                  <tr><th scope="row">Pay for the year</th><td>$449</td><td>$385</td><td className="k">$64</td></tr>
+                  <tr><th scope="row">Year vs. regular bi-weekly</th><td>$540</td><td>$385</td><td className="k">$155</td></tr>
+                </tbody>
+              </table>
+              <ul className="nl-proof">
+                <li><b>Nothing to lose.</b> {f.startsNote}, so you don&rsquo;t pay for a single day you can&rsquo;t use.</li>
+                <li><b>Only {f.cap} spots.</b> <FoundersCounter src={f.counterCsv} cap={f.cap} variant="inline" />.</li>
+                <li><b>Our lowest rates.</b> Founders pricing ends 7 days after opening day, or sooner if the spots run out.</li>
+              </ul>
+              {claimOpen && <a className="nl-btn" href={to("#pricing")}>Lock in founders pricing ▸</a>}
+            </div>
           </section>
         )}
 
@@ -304,11 +345,11 @@ export default function NewLondonPage() {
           <div className="nl-enlist">
             <div>
               <p className="nl-mono">{"// 06 — Enlist"}</p>
-              <h2 id="founders-title" className="nl-orb nl-h2">{closed ? <>Get opening<br />updates</> : <>Join the<br />founders list</>}</h2>
+              <h2 id="founders-title" className="nl-orb nl-h2">{closed ? <>Get opening<br />updates</> : claimOpen ? <>Not ready<br />yet?</> : <>Join the<br />founders list</>}</h2>
               {claimOpen && (
                 <div style={{ marginTop: 22 }}>
-                  <a className="nl-btn" href={f.href} target="_blank" rel="noopener noreferrer">Claim your founders membership ▸</a>
-                  <p className="nl-mono" style={{ marginTop: 14 }}>Not ready yet? Join the list for opening-day updates.</p>
+                  <a className="nl-btn" href={to("#pricing")}>Pick your founders plan ▸</a>
+                  <p className="nl-mono" style={{ marginTop: 14 }}>Not ready yet? Join the list below. We&rsquo;ll send you the founders links and remodel updates by email.</p>
                 </div>
               )}
               {!closed && !claimOpen && (
