@@ -70,6 +70,12 @@
 .nl-row:last-child { border: 0; }
 .nl-row .v { color: var(--nl-txt); }
 .nl-cd { display: flex; gap: 8px; margin: 10px 0; }
+/* Founding 100 counter (hero readout) */
+.nl-f100 { padding: 4px 0 12px; border-bottom: 1px dashed var(--nl-line); }
+.nl-f100-top { display: flex; justify-content: space-between; gap: 12px; }
+.nl-f100-top .v { color: var(--nl-red); }
+.nl-f100-num { font-size: 44px; line-height: 1; margin: 8px 0 10px; color: var(--nl-txt); }
+.nl-f100-num small { font-size: 18px; color: var(--nl-dim); margin-left: 4px; }
 .nl-cd div { flex: 1; text-align: center; border: 1px solid var(--nl-line); padding: 10px 0; background: #06090e; font-family: var(--font-nl-mono), monospace; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--nl-dim); }
 .nl-cd b { display: block; font-family: var(--font-nl-orb), sans-serif; font-weight: 900; font-size: 30px; color: var(--nl-red); text-shadow: 0 0 16px rgba(255, 59, 59, 0.6); letter-spacing: 0; }
 .nl-live { margin: 12px 0; font-family: var(--font-nl-orb), sans-serif; font-weight: 900; font-size: 26px; color: var(--nl-red); text-shadow: 0 0 16px rgba(255, 59, 59, 0.6); }

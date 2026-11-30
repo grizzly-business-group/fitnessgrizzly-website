@@ -8,6 +8,7 @@
  *   - Meta Pixel
  *   - GoHighLevel / LeadConnector forms and calendars (link.apisystem.tech, *.leadconnectorhq.com, *.msgsndr.com)
  *   - Google Forms, framed only (the membership cancellation form on /cancel)
+ *   - Google Sheets read-only feed (docs.google.com, connect only): the New London Founding 100 counter
  * Next's static export inlines its bootstrap scripts, so 'unsafe-inline' is required for scripts and styles.
  * A meta CSP can't set frame-ancestors / X-Frame-Options (header-only); Pages can't add those.
  */
@@ -21,7 +22,7 @@ export const csp = [
   `style-src 'self' 'unsafe-inline' ${ghl.join(" ")}`,
   `img-src 'self' data: blob: ${[...google, ...meta, ...ghl].join(" ")}`,
   "font-src 'self' data:",
-  `connect-src 'self' ${[...google, ...meta, ...ghl].join(" ")}`,
+  `connect-src 'self' ${[...google, ...meta, ...ghl, "https://docs.google.com"].join(" ")}`,
   `frame-src ${["https://www.googletagmanager.com", "https://*.doubleclick.net", "https://www.facebook.com", "https://docs.google.com", ...ghl].join(" ")}`,
   "media-src 'self'",
   "object-src 'none'",

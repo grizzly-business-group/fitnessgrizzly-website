@@ -153,9 +153,16 @@ export const newLondon = {
   mapsUrl: "https://www.google.com/maps/search/?api=1&query=210+Wisconsin+St+New+London+WI+54961",
   facebook: "https://www.facebook.com/profile.php?id=61596818194157",
   founders: {
-    phase: "list" as "list" | "early" | "open" | "closed",
+    phase: "early" as "list" | "early" | "open" | "closed", // list-only presale opened Mon Nov 30, 2026
     href: "", // GymMaster sign-up link with the founders offer — needed for phase "open"
-    deadline: "Founders pricing ends 7 days after opening day",
+    deadline: "Founders pricing ends 7 days after opening day, or when all 100 spots are claimed",
+    /** The Founding 100 (owner, 30 Nov 2026): founders pricing is capped at 100 memberships. */
+    cap: 100,
+    /** Public Google Sheet feed for the "spots left" counter (Drive: "GF New London | Founding 100 Counter (website feed)").
+     *  founders_sold is updated daily from GymMaster by a scheduled task. */
+    counterCsv: "https://docs.google.com/spreadsheets/d/18vVVgyU7DOPVa4BllFSjtlXJIRG1_lV999fMe1FWKGk/gviz/tq?tqx=out:csv",
+    /** GymMaster starts founders memberships on the club opening date, so nobody pays for days they can't use. */
+    startsNote: "Your membership doesn't start until we open",
     presaleDate: "Monday, Nov. 30", // list-only presale opens (owner, 24 Nov 2026)
     presaleAt: "2026-11-30T10:00:00-06:00", // countdown target on /new-london = when the GHL presale text sends
     signupFee: "$20",

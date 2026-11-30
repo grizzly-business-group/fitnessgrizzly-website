@@ -4,7 +4,7 @@ import localFont from "next/font/local";
 import { withShare } from "@/lib/seo";
 import PageShell from "@/components/page/PageShell";
 import GhlEmbed from "@/components/page/GhlEmbed";
-import Countdown from "@/components/newlondon/Countdown";
+import FoundersCounter from "@/components/newlondon/FoundersCounter";
 import { ghl, newLondon, site } from "@/lib/data/site";
 import { to } from "@/lib/paths";
 import { networkRating } from "@/lib/data/locations";
@@ -35,7 +35,7 @@ const mono = localFont({ src: "../fonts/JetBrainsMono-500.woff2", weight: "500",
 export const metadata: Metadata = withShare({
   title: { absolute: "Grizzly Fitness New London, WI | Coming Soon — Founders Pricing" },
   description:
-    "A new 24/7 Grizzly Fitness gym is coming to 210 Wisconsin St. in New London, WI. Founders pricing from $15 bi-weekly or $365 for a year — join the founders list for first access.",
+    "A new 24/7 Grizzly Fitness gym is coming to 210 Wisconsin St. in New London, WI. Founders pricing from $15 bi-weekly or $365 for a year, limited to the first 100 founders. Your membership starts on opening day.",
   alternates: { canonical: "/new-london" },
 });
 
@@ -81,9 +81,9 @@ const reviews = [
 ];
 
 const tierCopy: Record<string, { tier: string; tag: string; bar: string; bullets: string[] }> = {
-  year: { tier: "Tier 01", tag: "Best value", bar: "100%", bullets: ["Paid in full · 12 months", "That's $1 a day", "24/7 key-fob access"] },
-  six: { tier: "Tier 02", tag: "6-month", bar: "60%", bullets: ["Paid in full · 6 months", "One payment, done", "24/7 key-fob access"] },
-  biweekly: { tier: "Tier 03", tag: "Bi-weekly", bar: "35%", bullets: ["Every 2 weeks, first year", "Then $20 bi-weekly", "24/7 key-fob access"] },
+  year: { tier: "Tier 01", tag: "Best value", bar: "100%", bullets: ["Paid in full · 12 months", "That's $1 a day", "Your 12 months start on opening day", "24/7 key-fob access"] },
+  six: { tier: "Tier 02", tag: "6-month", bar: "60%", bullets: ["Paid in full · 6 months", "One payment, done", "Your 6 months start on opening day", "24/7 key-fob access"] },
+  biweekly: { tier: "Tier 03", tag: "Bi-weekly", bar: "35%", bullets: ["Every 2 weeks, first year", "Then $20 bi-weekly", "No bi-weekly payments until we open", "24/7 key-fob access"] },
 };
 
 export default function NewLondonPage() {
@@ -93,8 +93,8 @@ export default function NewLondonPage() {
   const closed = f.phase === "closed";
   const ticker = closed
     ? ["Coming soon", "New London", "24/7 key-fob access", "210 Wisconsin St"]
-    : ["/// Founders list open", "$1 a day for a year", "/// Around 100 strength machines", "24/7 key-fob access", `Presale · list only · ${f.presaleDate}`, "/// 210 Wisconsin St"];
-  const tierCta = claimOpen ? "Claim founders pricing" : "Get first access";
+    : [`/// The Founding ${f.cap}`, "$1 a day for a year", "/// Starts on opening day", "Around 100 strength machines", "/// Presale open to the founders list", "24/7 key-fob access", "/// 210 Wisconsin St"];
+  const tierCta = claimOpen ? "Claim founders pricing" : "Claim a founders spot";
   const tierHref = claimOpen ? f.href : to("#founders");
 
   return (
@@ -122,25 +122,25 @@ export default function NewLondonPage() {
               <i aria-hidden className="nl-br brr" />
               <span className="nl-mono nl-mock"><i aria-hidden className="nl-dot" />Real photo · Before the remodel</span>
               <div className="nl-hcopy">
-                <p className="nl-mono nl-tag"><i aria-hidden className="nl-dot" />Location 06 · {closed ? "Coming soon" : "Founders list open"}</p>
+                <p className="nl-mono nl-tag"><i aria-hidden className="nl-dot" />Location 06 · {closed ? "Coming soon" : `The Founding ${f.cap} · Presale open`}</p>
                 <h1 id="page-title" className="nl-orb nl-h1">
                   New<span>London</span>
                 </h1>
                 <p className="nl-sub">
                   A new 24/7 Grizzly Fitness is coming to {newLondon.address.street} in New London.{" "}
                   We&rsquo;re remodeling this space top to bottom to make it the best it can be.{" "}
-                  {closed ? "Get on the list for opening-day news." : "Founders get our lowest rates, and the founders list gets in first."}
+                  {closed ? "Get on the list for opening-day news." : <>Only {f.cap} founders get our lowest rates. <strong>{f.startsNote}.</strong></>}
                 </p>
                 <div className="nl-cta">
-                  <a className="nl-btn" href={to("#founders")}>{closed ? "Get opening updates ▸" : "Join the founders list ▸"}</a>
+                  <a className="nl-btn" href={to("#founders")}>{closed ? "Get opening updates ▸" : "Claim a founders spot ▸"}</a>
                   {!closed && <a className="nl-btn ghost" href={to("#pricing")}>See founders pricing</a>}
                 </div>
               </div>
               <div className="nl-readout nl-mono">
                 {!closed && (
                   <>
-                    <div className="nl-row"><span>Presale unlocks</span><span className="v">{f.presaleDate}</span></div>
-                    <Countdown to={f.presaleAt} />
+                    <FoundersCounter src={f.counterCsv} cap={f.cap} />
+                    <div className="nl-row"><span>Membership starts</span><span className="v">Opening day</span></div>
                   </>
                 )}
                 <div className="nl-row"><span>Address</span><span className="v">{newLondon.address.street}</span></div>
@@ -170,7 +170,7 @@ export default function NewLondonPage() {
               </div>
               <p className="nl-mono">
                 {f.phase === "early" ? "Presale is open to the founders list. " : f.phase === "open" ? "Founders memberships are open. " : `Presale opens to the founders list ${f.presaleDate}. `}
-                Every plan + {f.signupFee} sign-up. {f.deadline}.
+                <FoundersCounter src={f.counterCsv} cap={f.cap} variant="inline" />. {f.startsNote}. Every plan + {f.signupFee} sign-up. {f.deadline}.
               </p>
             </div>
             <ul className="nl-tiers">
@@ -315,7 +315,7 @@ export default function NewLondonPage() {
                 <div className="nl-steps" style={{ marginTop: 24 }}>
                   <div><b>01</b><span>Enter your info. 30 seconds, no payment, no commitment.</span></div>
                   <div><b>02</b><span>{f.phase === "early" ? "We email you the presale link right away." : `${f.presaleDate}, we email you the presale link — before it goes public.`}</span></div>
-                  <div><b>03</b><span>Lock in your founders rate. {f.deadline}.</span></div>
+                  <div><b>03</b><span>Claim one of the {f.cap} founder spots. {f.startsNote}: your clock starts on opening day.</span></div>
                 </div>
               )}
               {closed && <p className="nl-sub">Founders pricing has ended. Leave your name, phone and email for opening-day news.</p>}
