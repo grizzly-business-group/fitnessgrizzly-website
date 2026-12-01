@@ -55,9 +55,9 @@ export const locations: Location[] = [
     color: "var(--color-loc-berlin)",
     tint: "var(--color-loc-berlin-tint)",
     address: { street: "480 N Industrial Park Rd", city: "Berlin, WI", zip: "54923", verified: true },
-    // Updated by the owner 23 Nov 2026 (was Mon/Wed/Fri 8–3). Not staffed Tue, Thu, Sat, Sun.
-    staffed: { label: "Mon & Wed 8–7 · Fri 8–2", lines: ["Mon & Wed 8 AM – 7 PM", "Fri 8 AM – 2 PM"], verified: true },
-    staffedHours: [{ days: ["Monday", "Wednesday"], opens: "08:00", closes: "19:00" }, { days: ["Friday"], opens: "08:00", closes: "14:00" }],
+    // Updated by the owner 1 Dec 2026 (was Mon & Wed 8–7, Fri 8–2). Not staffed Sat, Sun.
+    staffed: { label: "M/W/F 9–2 · M–Th 3:30–7", lines: ["Mon / Wed / Fri 9 AM – 2 PM", "Mon – Thu 3:30 PM – 7 PM"], verified: true },
+    staffedHours: [{ days: ["Monday", "Wednesday", "Friday"], opens: "09:00", closes: "14:00" }, { days: ["Monday", "Tuesday", "Wednesday", "Thursday"], opens: "15:30", closes: "19:00" }],
     gymmasterClubId: 6,
     google: { rating: 4.9, count: 47 },
     mapsUrl: "https://www.google.com/maps/place/Grizzly+Fitness+Berlin/@43.9616104,-89.2718115,11z/data=!4m10!1m2!2m1!1sGrizzly+Fitness!3m6!1s0x88015b34d9e0cc81:0x9550a0e9e32321ba!8m2!3d43.9595668!4d-88.9304424!15sCg9Hcml6emx5IEZpdG5lc3OSAQ5maXRuZXNzX2NlbnRlcqoBXAoNL2cvMTFjNGJwNmZfOBABKhMiD2dyaXp6bHkgZml0bmVzcygAMh8QASIboi3QM0hiQaAq3KZ3ZlOREfrWfOQGXRcgCNBeMhMQAiIPZ3JpenpseSBmaXRuZXNz4AEA!16s%2Fg%2F11r9gw8bwf!5m1!1e1?entry=ttu&g_ep=EgoyMDI1MDkxNi4wIKXMDSoASAFQAw%3D%3D",
@@ -71,8 +71,9 @@ export const locations: Location[] = [
     color: "var(--color-loc-wautoma)",
     tint: "var(--color-loc-wautoma-tint)",
     address: { street: "230 E. Main St.", city: "Wautoma, WI", zip: "54982", verified: true },
-    staffed: { label: "M/W 8–8 · T/Th 9–7 · F 9–4", lines: ["Mon / Wed 8 AM – 8 PM", "Tue / Thu 9 AM – 7 PM", "Fri 9 AM – 4 PM"], verified: true },
-    staffedHours: [{ days: ["Monday", "Wednesday"], opens: "08:00", closes: "20:00" }, { days: ["Tuesday", "Thursday"], opens: "09:00", closes: "19:00" }, { days: ["Friday"], opens: "09:00", closes: "16:00" }],
+    // Updated by the owner 1 Dec 2026 (was T/Th 9–7, F 9–4).
+    staffed: { label: "M/W 8–8 · T/Th 9–5 · F 8–4", lines: ["Mon / Wed 8 AM – 8 PM", "Tue / Thu 9 AM – 5 PM", "Fri 8 AM – 4 PM"], verified: true },
+    staffedHours: [{ days: ["Monday", "Wednesday"], opens: "08:00", closes: "20:00" }, { days: ["Tuesday", "Thursday"], opens: "09:00", closes: "17:00" }, { days: ["Friday"], opens: "08:00", closes: "16:00" }],
     gymmasterClubId: 7,
     google: { rating: 4.9, count: 71 },
     mapsUrl: "https://www.google.com/maps/place/Grizzly+Fitness+Wautoma/@44.0744075,-89.2849883,18z/data=!4m15!1m8!3m7!1s0x880122f53616109f:0xbed5acd7015fbdb5!2s230+E+Main+St,+Wautoma,+WI+54982!3b1!8m2!3d44.0744075!4d-89.2835077!16s%2Fg%2F11bw43ymk3!3m5!1s0x880123fa48099777:0x7f8f4d939b5e8e70!8m2!3d44.0742988!4d-89.2835617!16s%2Fg%2F11sjh2b1r0!5m1!1e1?entry=ttu&g_ep=EgoyMDI1MDkxNi4wIKXMDSoASAFQAw%3D%3D",
