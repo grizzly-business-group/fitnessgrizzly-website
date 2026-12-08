@@ -83,7 +83,7 @@ const reviews = [
 const tierCopy: Record<string, { tier: string; tag: string; bar: string; bullets: string[] }> = {
   year: { tier: "Tier 01", tag: "Best value", bar: "100%", bullets: ["Paid in full · 12 months", "About $32 a month, sign-up included", "Your 12 months start on opening day", "24/7 key-fob access"] },
   six: { tier: "Tier 02", tag: "6-month", bar: "60%", bullets: ["Paid in full · 6 months", "One payment, done", "Your 6 months start on opening day", "24/7 key-fob access"] },
-  biweekly: { tier: "Tier 03", tag: "Bi-weekly", bar: "35%", bullets: ["Every 2 weeks, first year", "Then $20 bi-weekly", "No bi-weekly payments until we open", "24/7 key-fob access"] },
+  biweekly: { tier: "Tier 03", tag: "Bi-weekly", bar: "35%", bullets: ["Every 2 weeks, first year", "Then $20 bi-weekly", "$35 today covers sign-up + your first 2 weeks", "24/7 key-fob access"] },
 };
 
 export default function NewLondonPage() {

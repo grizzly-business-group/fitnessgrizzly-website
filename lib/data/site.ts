@@ -169,9 +169,9 @@ export const newLondon = {
     /** Founders math (all-in = price + $20 sign-up). Regular bi-weekly $20 x 26 = $520 a year. No "$1 a day" claim:
      *  with the sign-up fee it's not literally true (owner, 30 Nov 2026). */
     offers: [
-      { id: "year", name: "Founders Year", price: "$365", unit: "paid in full for 12 months", hook: "About $32 a month, sign-up included", was: "$429", badge: "Best value", save: "Save $155 vs. a year of bi-weekly", href: "https://grizzlyfitness.gymmasteronline.com/portal/signup/details/1bfed34bebe3cda4c4aee09985be8b34?companyid=13" },
-      { id: "six", name: "Founders 6 Months", price: "$199", unit: "paid in full for 6 months", hook: "Six months, one payment", was: "$229", badge: "", save: "Save $61 vs. six months of bi-weekly", href: "https://grizzlyfitness.gymmasteronline.com/portal/signup/details/a32fa88945f3cc9728e842736f8b1d72?companyid=13" },
-      { id: "biweekly", name: "Founders Bi-weekly", price: "$15", unit: "every 2 weeks for your first year, then $20", hook: "Lowest way to start", was: "$20", badge: "", save: "Save $130 in your first year", href: "https://grizzlyfitness.gymmasteronline.com/portal/signup/details/0cb207f6b84c8d5f7ede21db04d9337b?companyid=13" },
+      { id: "year", name: "Founders Year", price: "$365", unit: "paid in full for 12 months", hook: "About $32 a month, sign-up included", was: "$429", badge: "Best value", save: "Save $155 vs. a year of bi-weekly", href: "https://grizzlyfitness.gymmasteronline.com/portal/signup/details/1bfed34bebe3cda4c4aee09985be8b34" },
+      { id: "six", name: "Founders 6 Months", price: "$199", unit: "paid in full for 6 months", hook: "Six months, one payment", was: "$229", badge: "", save: "Save $61 vs. six months of bi-weekly", href: "https://grizzlyfitness.gymmasteronline.com/portal/signup/details/a32fa88945f3cc9728e842736f8b1d72" },
+      { id: "biweekly", name: "Founders Bi-weekly", price: "$15", unit: "every 2 weeks for your first year, then $20", hook: "Lowest way to start", was: "$20", badge: "", save: "Save $130 in your first year", href: "https://grizzlyfitness.gymmasteronline.com/portal/signup/details/0cb207f6b84c8d5f7ede21db04d9337b" },
     ],
   },
 };
