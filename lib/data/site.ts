@@ -38,9 +38,9 @@ export const links = {
     verified: true,
     external: true,
   },
-  // Owner decision (Nov 2026): careers is email-only. The Google Form (which still lists Baraboo and Priority Fitness
-  // roles) is not linked. Set formReady: true only if the form is edited and the owner wants it back.
-  careers: { formReady: false, href: "https://docs.google.com/forms/d/e/1FAIpQLScD0Yk0wTnDXobBnGjLHwvZvSVtso0wizdjJ-hHXbKs_RIGug/viewform", label: "Careers", verified: true, external: true },
+  // Careers: the Grizzly Fitness Job Application (Google Form). Re-checked 10 Dec 2026: Grizzly-only roles, the six
+  // current gyms (incl. New London), no Baraboo. Embedded on /careers (docs.google.com is in the CSP frame-src).
+  careers: { formReady: true, href: "https://docs.google.com/forms/d/e/1FAIpQLScD0Yk0wTnDXobBnGjLHwvZvSVtso0wizdjJ-hHXbKs_RIGug/viewform", label: "Careers", verified: true, external: true },
   // Membership cancellation (owner, 23 Nov 2026). Embedded on the hidden /cancel page (noindex, not in the sitemap or
   // menus; linked only from a small line on /members). Opened read-only 23 Nov 2026 — never submitted.
   cancelForm: { href: "https://docs.google.com/forms/d/e/1FAIpQLSfZVsHHtXVWyNMQCMRX9m2RpaE4QBFTcB1j_GYSrW1mYWu3uw/viewform", label: "Cancellation form", verified: true, external: true },
